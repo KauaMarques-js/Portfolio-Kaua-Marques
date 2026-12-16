@@ -20,7 +20,7 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await page.getByRole("link", { name: "Ver projetos", exact: true }).click();
     await expect(page).toHaveURL(/#projetos$/);
     await expect(page.getByRole("heading", { name: "Projetos selecionados" })).toBeInViewport();
-    await expect(page.locator(".project h3")).toHaveText(["SULCO", "Flor Árabe", "AirMetrics", "Incluvia"]);
+    await expect(page.locator(".project h3")).toHaveText(["Flor Árabe", "Incluvia", "Emissor Cuiabano", "AirMetrics"]);
     await expect(page.locator(".more-projects")).not.toHaveAttribute("open", "");
     for (const image of await page.locator(".project-visual img").all()) {
       await image.scrollIntoViewIfNeeded();
@@ -32,7 +32,6 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     expect(await page.locator('a[target="_blank"]:not([rel*="noopener"])').count()).toBe(0);
     await page.locator(".more-projects > summary").click();
     await expect(page.getByRole("article", { name: "AgroPulse", exact: true })).toBeVisible();
-    await expect(page.getByRole("article", { name: "Emissor Cuiabano", exact: true })).toContainText("NF-e é simulada");
     await expect(page.getByRole("article", { name: "ADIA / CognitiveLoop", exact: true })).toContainText("sem validação com estudantes");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -70,7 +69,7 @@ test("menu mobile, escape e navegação por teclado", async ({ page }) => {
 
 test("detalhes dos projetos preservam escopo e resultado local", async ({ page }) => {
   await page.goto("/");
-  for (const id of ["sulco", "flor-arabe", "airmetric", "incluvia"]) {
+  for (const id of ["flor-arabe", "incluvia", "emissor-cuiabano", "airmetric"]) {
     const summary = page.locator(`.project-${id} summary`);
     await summary.focus();
     await page.keyboard.press("Enter");
@@ -80,12 +79,9 @@ test("detalhes dos projetos preservam escopo e resultado local", async ({ page }
   await expect(page.locator(".project-airmetric details")).toContainText("dados simulados");
   await expect(page.getByRole("link", { name: "Ver resultado local", exact: true })).toHaveAttribute("href", "/projects/airmetric.jpg");
   await expect(page.locator(".project-incluvia details")).toContainText("revisão humana");
-  await expect(page.locator(".project-sulco details")).toContainText("Hear the changes of our planet.");
-  await expect(page.locator(".project-sulco details")).toContainText("Arthur Loni, Carlos Eduardo, Kauã Marques Almeida, Adrielly Andrade, Lucas Abreu Estrela e Mauricio Abreu");
-  await expect(page.locator(".project-sulco a").filter({ hasText: "Visitar site" })).toHaveAttribute("href", "https://sulcoo.vercel.app/");
+  await expect(page.locator(".project-emissor-cuiabano details")).toContainText("NF-e é simulada");
   await page.locator(".more-projects > summary").click();
-  await expect(page.locator(".more-projects h3")).toHaveText(["AgroPulse", "Vaultix Security", "Emissor Cuiabano", "Aumigos", "ADIA / CognitiveLoop"]);
-  await expect(page.getByRole("article", { name: "Aumigos", exact: true }).getByRole("link")).toHaveCount(0);
+  await expect(page.locator(".more-projects h3")).toHaveText(["AgroPulse", "ADIA / CognitiveLoop"]);
 });
 
 test("tema persiste e mantém contraste nas duas opções", async ({ page }) => {
@@ -111,7 +107,7 @@ test("currículo completo acessível, responsivo e imprimível", async ({ page }
   await page.goto("/");
   await page.getByRole("link", { name: "Currículo", exact: true }).click();
   await expect(page).toHaveURL(/\/curriculo\/$/);
-  await expect(page.locator(".resume-project")).toHaveCount(9);
+  await expect(page.locator(".resume-project")).toHaveCount(4);
   await expect(page.getByRole("link", { name: "kaua.marquesal@gmail.com" })).toHaveAttribute("href", "mailto:kaua.marquesal@gmail.com");
   await expect(page.getByRole("link", { name: "+55 (65) 99915-7088" })).toHaveAttribute("href", "tel:+5565999157088");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -128,13 +124,13 @@ test("movimento reduzido", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
-  await expect(page.locator(".project-incluvia")).not.toHaveClass(/reveal-pending/);
+  await expect(page.locator(".project-airmetric")).not.toHaveClass(/reveal-pending/);
 });
 
 test("projetos entram com movimento discreto ao rolar a página", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
   await page.goto("/");
-  const lastProject = page.locator(".project-incluvia");
+  const lastProject = page.locator(".project-airmetric");
   await expect(lastProject).toHaveClass(/reveal-pending/);
   await lastProject.scrollIntoViewIfNeeded();
   await expect(lastProject).toHaveClass(/reveal-entered/);

@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/project-card";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 
 export default function Home() {
-  const selectedIds = ["sulco", "flor-arabe", "airmetric", "incluvia"];
+  const selectedIds = ["flor-arabe", "incluvia", "emissor-cuiabano", "airmetric"];
   const selected = selectedIds.flatMap(id => projects.filter(project => project.id === id));
   const others = projects.filter(project => !selectedIds.includes(project.id));
   return <>
@@ -21,8 +21,8 @@ export default function Home() {
         <h1 id="intro-title">Desenvolvo aplicações{' '}<br />web e APIs<span aria-hidden="true">.</span></h1>
         <p className="intro-copy">Trabalho com React, Node.js e C# e já atendi clientes de software. Hoje, estudo Engenharia de Software e atuo com TI na SESP/MT.</p>
         <div className="intro-links">
-          <a className="intro-cta" href="#projetos">Ver projetos <Icon name="arrow" /></a>
-          <a className="inline-link" href="/curriculo/">Currículo completo <Icon name="arrow" /></a>
+          <a className="intro-cta" href="#projetos">Ver projetos <Icon name="down" /></a>
+          <a className="inline-link" href="/curriculo/">Currículo completo</a>
         </div>
         <div className="intro-highlights" aria-label="Experiência, formação e reconhecimento">
           <div>
@@ -43,7 +43,7 @@ export default function Home() {
       </section>
 
       <section id="projetos" className="section" aria-labelledby="projetos-title">
-        <div className="section-heading"><h2 id="projetos-title">Projetos selecionados</h2><span className="section-label">2024 — 2026</span></div>
+        <div className="section-heading"><h2 id="projetos-title">Projetos selecionados</h2><span className="section-label">2025 — 2026</span></div>
         <div className="project-list">{selected.map((project, index) => <ProjectCard project={project} index={index} key={project.id} />)}</div>
         <details className="more-projects">
           <summary>Outros projetos ({others.length}) <Icon name="down" /></summary>
@@ -58,7 +58,7 @@ export default function Home() {
       </section>
 
       <section id="sobre" className="section" aria-labelledby="sobre-title">
-        <div className="section-heading"><h2 id="sobre-title">Sobre</h2><a className="inline-link section-label" href="/curriculo/">Currículo completo <Icon name="arrow" /></a></div>
+        <div className="section-heading"><h2 id="sobre-title">Sobre</h2><a className="inline-link section-label" href="/curriculo/">Currículo completo</a></div>
         <div className="about-layout"><span className="section-label">DESENVOLVIMENTO & TI</span><div>
           <p className="about-copy">Sou técnico em Análise e Desenvolvimento de Sistemas e graduando em Engenharia de Software. Trabalho com aplicações web, backend e suporte técnico.</p>
           <p className="about-stack">React / Next.js / Node.js / C# / SQL</p>
@@ -70,8 +70,8 @@ export default function Home() {
       </section>
 
       <section id="contato" className="contact" aria-labelledby="contact-title"><div><h2 id="contact-title">Entre em contato.</h2><p>Cuiabá, Mato Grosso · Brasil</p></div><div className="contact-links">
-        {profile.email && <a className="inline-link" href={`mailto:${profile.email}`}>{profile.email} <Icon name="arrow" /></a>}
-        {profile.phone && <a className="inline-link" href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>{profile.phone} <Icon name="arrow" /></a>}
+        {profile.email && <a className="inline-link" href={`mailto:${profile.email}`}>{profile.email}</a>}
+        {profile.phone && <a className="inline-link" href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>{profile.phone}</a>}
         {profile.linkedinUrl && <a className="inline-link" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <Icon name="arrow" /></a>}
         <a className="inline-link" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <Icon name="arrow" /></a>
       </div></section>

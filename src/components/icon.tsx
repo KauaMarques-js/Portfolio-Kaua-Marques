@@ -4,7 +4,7 @@ export function Icon({ name, className = "" }: { name: IconName; className?: str
   const paths: Record<IconName, React.ReactNode> = {
     award: <><path d="M8 3h8v5a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 12v6m-5 3h10m-8-3h6v3H9z" /></>,
     arrow: <><path d="M7 17 17 7M7 7h10v10" /></>,
-    down: <><path d="M12 4v16m-6-6 6 6 6-6" /></>,
+    down: <><path d="m6 9 6 6 6-6" /></>,
     up: <><path d="M12 20V4m-6 6 6-6 6 6" /></>,
     left: <><path d="M20 12H4m6-6-6 6 6 6" /></>,
     sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>,
