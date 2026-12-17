@@ -71,7 +71,6 @@ export default function Home() {
 
       <section id="contato" className="contact" aria-labelledby="contact-title"><div><h2 id="contact-title">Entre em contato.</h2><p>Cuiabá, Mato Grosso · Brasil</p></div><div className="contact-links">
         {profile.email && <a className="inline-link" href={`mailto:${profile.email}`}>{profile.email}</a>}
-        {profile.phone && <a className="inline-link" href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>{profile.phone}</a>}
         {profile.linkedinUrl && <a className="inline-link" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <Icon name="arrow" /></a>}
         <a className="inline-link" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <Icon name="arrow" /></a>
       </div></section>
