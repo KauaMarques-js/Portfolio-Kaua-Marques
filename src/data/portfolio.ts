@@ -30,7 +30,6 @@ export const profile = {
   githubUrl: "https://github.com/KauaMarques-js",
   githubHandle: "KauaMarques-js",
   email: "kaua.marquesal@gmail.com",
-  phone: "+55 (65) 99915-7088",
   linkedinUrl: "https://www.linkedin.com/in/kauamqs",
 };
 
